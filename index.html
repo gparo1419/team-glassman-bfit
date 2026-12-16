@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climb with Team Glassman – 2027 BFit Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#003B5C}
+*{box-sizing:border-box}
+a{color:inherit}a:hover{opacity:.9}
+.eb{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.hd{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:4px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.perks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45;color:#23201f}
+.perks li{position:relative;padding-left:22px}
+.perks li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:12px;background:#00A3E0;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
+.perks b{color:#003B5C;font-weight:700}
+.perks.wide{display:block;columns:2 340px;column-gap:40px}
+.perks.wide li{break-inside:avoid;margin-bottom:12px}
+.perks li.gold{background:#111111;border-radius:6px;padding:9px 12px 9px 34px}
+.perks li.gold b{color:#FFB81C}
+.perks li.gold::before{left:12px;top:14px;background:#FFB81C}
+.ct{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.ct td,.ct th{border-bottom:1px solid #E4EAEF;padding:16px}
+.ct tbody tr:last-child td,.ct tbody tr:last-child th{border-bottom:0}
+
+
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+.menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer;min-width:44px;min-height:44px}
+.btn{cursor:pointer;transition:transform .15s ease,filter .15s ease;border:0}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08);opacity:1}
+.navlink{text-decoration:none;font-size:13px;padding:6px 0;border-bottom:2px solid transparent}
+.navlink:hover,.navlink.active{border-bottom-color:#00A3E0}
+article{transition:transform .2s ease,box-shadow .2s ease}
+article:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal.open{display:flex}
+.panel{background:#fff;color:#23201f;border-radius:12px;max-width:520px;width:100%;padding:32px;position:relative;border-top:8px solid #00A3E0;font-family:Archivo,sans-serif}
+.panel .x{position:absolute;top:10px;right:10px;background:none;border:0;font-size:28px;cursor:pointer;width:44px;height:44px;color:#003B5C}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid #E4EAEF;border-radius:8px;padding:12px 14px;cursor:pointer;font-size:15px}
+.opt:has(input:checked){border-color:#00A3E0;background:#E8F4FB}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amt{border:2px solid #E4EAEF;background:#fff;border-radius:8px;padding:12px 0;font-weight:800;font-size:16px;cursor:pointer;color:#003B5C;font-family:inherit}
+.amt.on{border-color:#00A3E0;background:#E8F4FB}
+.note{font-size:12px;color:#5a5a5a;margin:0}
+@media (max-width:900px){
+ .menu-btn{display:block}
+ #nav{display:none !important;width:100%;flex-direction:column;align-items:flex-start !important;gap:16px !important;padding:8px 0 4px}
+ #nav.open{display:flex !important}
+ header img{height:46px !important}
+ header div[style*="width: 1px"]{height:40px !important}
+ header > div{padding:12px 20px !important}
+}
+
+.zcard > div:first-child{padding:36px 44px !important}
+.zcard h3{font-size:clamp(40px,5vw,60px) !important}
+.zcard > div:first-child{text-align:center}
+.zcard > div:first-child > div{justify-content:center}
+.zcard > div:nth-child(2){padding:40px 44px !important;gap:32px !important}
+.zcard > div:nth-child(2) > div:first-child{grid-template-columns:repeat(2,minmax(0,320px)) !important;gap:16px !important}
+.zcard > div:nth-child(2) > div:first-child > div{padding:20px 22px !important}
+.zcard > div:nth-child(2) > div:first-child .eb{font-size:12px !important}
+.zcard > div:nth-child(2) > div:first-child .hd{font-size:46px !important}
+.zcard > div:nth-child(2) > p{font-size:28px !important}
+.zcard .perks{font-size:18px;column-gap:56px}
+.zcard .perks li{padding-left:28px;margin-bottom:16px}
+.zcard .perks li::before{top:7px;width:13px;height:14px}
+.zcard .perks li.gold{padding:13px 16px 13px 42px}
+.zcard .perks li.gold::before{left:16px;top:18px}
+.zcard .btn{min-height:72px;font-size:24px;font-weight:900;letter-spacing:.12em}
+@media (max-width:600px){.zcard > div:first-child,.zcard > div:nth-child(2){padding:24px !important}.zcard .perks{font-size:16px}.zcard > div:nth-child(2) > p{font-size:21px !important}.zcard > div:nth-child(2) > div:first-child .hd{font-size:34px !important}}
+@media (max-width:700px){.home-gallery{flex-direction:column}.home-gallery img{flex:none !important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bar{transition:none !important}.btn,article{transition:none}}
+</style>
+</head>
+<body>
+<div style="font-family: Archivo, system-ui, sans-serif; color: #ffffff; background: #003B5C; width: 100%">
+
+<!-- NAV -->
+<header id="top" style="position: sticky; top: 0; z-index: 50; border-top: 8px solid #00A3E0; border-bottom: 1px solid rgba(255,255,255,0.12); background: #003B5C">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<div style="display: flex; align-items: center; gap: 20px">
+<img src="assets/logo-glassman.png" alt="Jeffrey Glassman Injury Lawyers" style="height: 92px; width: auto; display: block">
+<div style="width: 1px; height: 72px; background: rgba(255,255,255,0.3)"></div>
+<img src="assets/logo-bfit.png" alt="BFit" style="height: 68px; width: auto; display: block">
+</div>
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+<a href="#event" class="eb navlink" style="text-decoration: none; font-size: 13px">The Event</a>
+<a href="#tiers" class="eb navlink" style="text-decoration: none; font-size: 13px">The Team</a>
+<a href="#after-party" class="eb navlink" style="text-decoration: none; font-size: 13px">After Party</a>
+<a href="#details" class="eb navlink" style="text-decoration: none; font-size: 13px">Details</a>
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo" class="btn" style="background: #00A3E0; color: #1F1650">Register Now</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="event" style="position: relative; overflow: hidden; background: #003B5C">
+<img src="assets/photo-warmups.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.16">
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="width: 40px; height: 3px; background: #00A3E0"></span><p class="eb" style="font-size: 13px">11th Annual BFit Challenge · TD Garden</p></div>
+<h1 class="hd" style="font-size: clamp(56px, 8vw, 104px)">Climb with<br><span style="color: #00A3E0">Team Glassman<br>&amp; Zdeno Chara</span></h1>
+<p style="margin: 0; max-width: 600px; font-size: 19px; line-height: 1.6">On Sunday, January 31, 2027, Jeffrey Glassman Injury Lawyers and honorary team captain, Zdeno Chara, will be taking the stairs at TD Garden to raise funds for <b>The 100 Club of Massachusetts</b>. Walk, run or climb — every step supports the families of the first responders who protect our communities.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo" class="btn" style="background: #00A3E0; color: #1F1650; min-height: 52px">Register Now</a>
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/FundraiserDonation/zYg64hXMc8UX2bLo" class="btn" style="border: 2px solid #ffffff; color: #ffffff; min-height: 52px">Donate Now</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<p class="eb">Proceeds benefit</p>
+<div style="background: #ffffff; border-radius: 8px; padding: 10px 16px"><img src="assets/logo-100club.png" alt="The 100 Club of Massachusetts" style="height: 82px; width: auto; display: block"></div>
+</div>
+</div>
+<aside style="flex: 1 1 340px; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 28px">
+<img src="assets/badge-challenge-crop.png" alt="BFit Challenge — First Responder Military Support Climb" style="width: 240px; height: auto; display: block; border-radius: 16px">
+<div style="width: 100%; background: #1F1650; border-top: 6px solid #00A3E0; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<h2 class="hd" style="font-size: 36px">Game Day</h2>
+<div style="display: flex; gap: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00A3E0" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><p style="margin: 0; font-weight: 700; font-size: 16px">Sunday, January 31, 2027</p><p style="margin: 2px 0 0; font-size: 14px; color: #D6DCF5">Event runs 9:30 AM – 1:00 PM EST</p></div></div>
+<div style="display: flex; gap: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00A3E0" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><p style="margin: 0; font-weight: 700; font-size: 16px">Team Glassman climbs at 11:30 AM</p><p style="margin: 2px 0 0; font-size: 14px; color: #D6DCF5">Law Enforcement / Military Division</p></div></div>
+<div style="display: flex; gap: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00A3E0" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><p style="margin: 0; font-weight: 700; font-size: 16px">TD Garden</p><p style="margin: 2px 0 0; font-size: 14px; color: #D6DCF5">100 Legends Way, Boston, MA 02114</p></div></div>
+<div style="background: #00A3E0; border-radius: 6px; padding: 18px 20px; color: #1F1650">
+<p class="eb" style="font-size: 11px">Registration closes</p>
+<p class="hd" style="font-size: 30px; margin-top: 8px">Jan 22, 2027 · 5:00 PM EST</p>
+</div>
+</div>
+</aside>
+</div>
+</section>
+
+<!-- TIERS -->
+<section id="tiers" style="background: #003B5C; padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="width: 40px; height: 3px; background: #00A3E0"></span><p class="eb">Team Glassman registration</p></div>
+<h2 class="hd" style="font-size: clamp(44px, 6vw, 72px)">Join Team Glassman and Zdeno Chara!</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">Raise $777 when you register and the gear and experiences below are yours, including time with Zdeno Chara.</p>
+</div>
+<img src="assets/photo-ice.jpg" alt="On the ice at TD Garden" style="flex: 1 1 260px; max-width: 340px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; border-radius: 10px; border: 6px solid #00A3E0; display: block">
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+
+<article class="zcard" style="background: #ffffff; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; color: #23201f">
+<div style="background: #111111; border-bottom: 6px solid #FFB81C; padding: 24px 28px; color: #ffffff">
+<div style="display: flex; align-items: center; gap: 12px"><h3 class="hd" style="font-size: 34px; color: #FFB81C">Team Glassman &amp; Zdeno Chara</h3></div>
+</div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 26px; flex: 1">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 12px">
+<div style="background: #E8F4FB; border-radius: 8px; padding: 14px"><p class="eb" style="font-size: 10px; color: #003B5C">Registration fee</p><p class="hd" style="font-size: 30px; margin-top: 6px; color: #23201f">$25</p></div>
+<div style="background: #E8F4FB; border-radius: 8px; padding: 14px"><p class="eb" style="font-size: 10px; color: #003B5C">Fundraising commitment</p><p class="hd" style="font-size: 30px; margin-top: 6px; color: #23201f">$777</p></div>
+</div>
+<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 900; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; color: #003B5C">Package includes all of the following:</p>
+<ul class="perks wide">
+<li>Team Glassman B-Fit shirt</li>
+<li>B-Fit drawstring bag filled with goodies</li>
+<li>VIP priority massage</li>
+<li>B-Fit koozie (for the after party!)</li>
+<li>Your name + funds raised on the Team Glassman page</li>
+<li>1 pass to the Team Glassman after party at Banners, with 2 drink tickets &amp; apps</li>
+<li>Premium tumbler, Team winter beanie &amp; Team Glassman cowbell</li>
+<li class="gold"><b>Meet &amp; greet with team captain, Zdeno Chara</b></li>
+<li class="gold"><b>Photo with Zdeno Chara</b></li>
+<li class="gold"><b>Personalized autograph from Zdeno Chara</b></li>
+<li class="gold"><b>VIP meet &amp; greet with Todd Angilly</b></li>
+<li class="gold"><b>Private skate on the ice at TD Garden. Date to be determined.</b></li>
+</ul>
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo" data-t="Team Glassman &amp; Zdeno Chara" class="btn tier-btn" style="margin-top: auto; background: #00A3E0; color: #1F1650">Register Now</a>
+</div>
+</article>
+</div>
+
+<p style="margin: 0; font-size: 12px; text-align: center; color: rgba(255,255,255,0.8)">Includes the $25 BFit Challenge registration on RunSignup. Funds raised by Team Glassman benefit The Hundred Club of Massachusetts. Merchandise and experiences are subject to availability.</p>
+</div>
+</section>
+
+
+<!-- Tier 1 (Opening Face-Off), Tier 2 (Power Play) and the comparison table are kept here, hidden, so they can be restored later. -->
+<template id="hidden-tiers">
+<article style="background: #ffffff; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; color: #23201f">
+<div style="background: #003B5C; border-bottom: 6px solid #00A3E0; padding: 24px 28px; color: #ffffff">
+<p class="eb" style="font-size: 11px">Tier 1</p>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 10px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00A3E0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 3 9 17H4a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h7l8-17"/><ellipse cx="18" cy="19.5" rx="3" ry="1.5"/></svg><h3 class="hd" style="font-size: 34px">The Opening Face-Off</h3></div>
+</div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 26px; flex: 1">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #E8F4FB; border-radius: 8px; padding: 14px"><p class="eb" style="font-size: 10px; color: #003B5C">Registration fee</p><p class="hd" style="font-size: 30px; margin-top: 6px; color: #23201f">$25</p></div>
+<div style="background: #E8F4FB; border-radius: 8px; padding: 14px"><p class="eb" style="font-size: 10px; color: #003B5C">Fundraising commitment</p><p class="hd" style="font-size: 30px; margin-top: 6px; color: #23201f">$300</p></div>
+</div>
+<ul class="perks">
+<li>Team Glassman B-Fit shirt</li>
+<li>B-Fit drawstring bag filled with goodies</li>
+<li>VIP priority massage</li>
+<li>B-Fit koozie (for the after party!)</li>
+<li>Your name + funds raised on the Team Glassman page</li>
+<li>1 pass to the Team Glassman after party at Banners, with 2 drink tickets &amp; apps</li>
+</ul>
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo" data-t="The Opening Face-Off" class="btn tier-btn" style="margin-top: auto; background: #00A3E0; color: #1F1650">Register Now</a>
+</div>
+</article>
+
+<article style="background: #ffffff; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; color: #23201f">
+<div style="background: #003B5C; border-bottom: 6px solid #00A3E0; padding: 24px 28px; color: #ffffff">
+<p class="eb" style="font-size: 11px">Tier 2</p>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 10px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3 class="hd" style="font-size: 34px">The Power Play</h3></div>
+</div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 26px; flex: 1">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #E8F4FB; border-radius: 8px; padding: 14px"><p class="eb" style="font-size: 10px; color: #003B5C">Registration fee</p><p class="hd" style="font-size: 30px; margin-top: 6px; color: #23201f">$25</p></div>
+<div style="background: #E8F4FB; border-radius: 8px; padding: 14px"><p class="eb" style="font-size: 10px; color: #003B5C">Fundraising commitment</p><p class="hd" style="font-size: 30px; margin-top: 6px; color: #23201f">$500</p></div>
+</div>
+<ul class="perks">
+<li>Team Glassman B-Fit shirt</li>
+<li>B-Fit drawstring bag filled with goodies</li>
+<li>VIP priority massage</li>
+<li>B-Fit koozie (for the after party!)</li>
+<li>Your name + funds raised on the Team Glassman page</li>
+<li>1 pass to the Team Glassman after party at Banners, with 2 drink tickets &amp; apps</li>
+<li><b>Premium tumbler, Team winter beanie &amp; Team Glassman cowbell</b></li>
+</ul>
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo" data-t="The Power Play" class="btn tier-btn" style="margin-top: auto; background: #00A3E0; color: #1F1650">Register Now</a>
+</div>
+</article>
+
+
+<div style="background: #ffffff; border-radius: 10px; padding: 36px 28px; color: #23201f">
+<h3 class="hd" style="font-size: 34px; color: #003B5C; margin-bottom: 24px">Compare the tiers at a glance</h3>
+<div style="overflow-x: auto">
+<table class="ct">
+<thead><tr>
+<th scope="col" style="width: 52%; text-align: left; color: #003B5C"><span class="eb" style="font-size: 12px">What’s included</span></th>
+<th scope="col" style="width: 16%; text-align: center; color: #003B5C"><span class="hd" style="font-size: 20px; display: block">Opening Face-Off</span><span style="font-size: 13px; color: #4a4a4a">$300</span></th>
+<th scope="col" style="width: 16%; text-align: center; color: #003B5C; background: #E8F4FB"><span class="hd" style="font-size: 20px; display: block">Power Play</span><span style="font-size: 13px; color: #4a4a4a">$500</span></th>
+<th scope="col" style="width: 16%; text-align: center; color: #FFB81C; background: #111111; border-radius: 8px 8px 0 0; border-top: 4px solid #FFB81C"><span class="hd" style="font-size: 20px; display: block">Team Glassman &amp; Zdeno Chara</span><span style="font-size: 13px; color: #FFFFFF">$777</span></th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 500">Team shirt, drawstring bag filled with goodies &amp; koozie</th><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500">VIP priority massage</th><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500">Name + funds raised on the Team Glassman page</th><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500">After party at Banners: 1 pass, 2 drink tickets &amp; apps</th><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500">Premium tumbler, Team winter beanie &amp; Team Glassman cowbell</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500">Meet &amp; greet with team captain, Zdeno Chara</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500">Photo with Zdeno Chara</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500">Personalized autograph from Zdeno Chara</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500">Private skate on the ice at TD Garden (date TBD)</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</template>
+
+<!-- 100 CLUB -->
+<section id="donate" style="background: #2E3192; padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 280px; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="background: #ffffff; border-radius: 10px; border-bottom: 6px solid #F2B33D; padding: 24px"><img src="assets/logo-100club.png" alt="The 100 Club of Massachusetts" style="width: 100%; max-width: 260px; height: auto; display: block"></div>
+<p style="margin: 0; font-weight: 700; font-size: 15px; color: #F2B33D">“We care for those who care for us.”</p>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p class="eb" style="color: #F2B33D">Proceeds benefit the Hundred Club of Massachusetts</p>
+<h2 style="margin: 0; font-size: clamp(34px, 4vw, 48px); font-weight: 800; line-height: 1.1">Why we climb for The 100 Club</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65">When a Massachusetts police officer or firefighter dies, The 100 Club is there for the family, often within 24 hours, with financial help and emotional support that continues long after. Since 1959 they have kept that promise to the families of our fallen heroes in every city and town across the Commonwealth.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65">First responders show up for our clients and our communities every day. Every dollar Team Glassman raises at the BFit Challenge goes to The 100 Club, so the families they leave behind are never left to face it alone.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
+<div style="background: rgba(255,255,255,0.1); border-top: 4px solid #F2B33D; border-radius: 6px; padding: 18px"><p style="margin: 0; font-size: 26px; font-weight: 800; color: #F2B33D">Since 1959</p><p style="margin: 4px 0 0; font-size: 14px">Supporting the families of fallen heroes</p></div>
+<div style="background: rgba(255,255,255,0.1); border-top: 4px solid #F2B33D; border-radius: 6px; padding: 18px"><p style="margin: 0; font-size: 26px; font-weight: 800; color: #F2B33D">Within 24 hrs</p><p style="margin: 4px 0 0; font-size: 14px">Support often reaches a family that fast</p></div>
+<div style="background: rgba(255,255,255,0.1); border-top: 4px solid #F2B33D; border-radius: 6px; padding: 18px"><p style="margin: 0; font-size: 26px; font-weight: 800; color: #F2B33D">All 351</p><p style="margin: 4px 0 0; font-size: 14px">Massachusetts cities and towns served</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo" class="btn" style="background: #F2B33D; color: #1F1650">Register Now</a>
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/FundraiserDonation/zYg64hXMc8UX2bLo" class="btn" style="border: 2px solid #ffffff; color: #ffffff">Donate Now</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOME ICE -->
+<section style="background: #003B5C; padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="width: 40px; height: 3px; background: #00A3E0"></span><p class="eb">Our home ice</p></div>
+<h2 class="hd" style="font-size: clamp(44px, 5vw, 64px)">On the boards at TD Garden</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">You’ve seen Jeffrey Glassman Injury Lawyers on the dasher at Bruins games. On January 31, step off the ice and onto the stairs with Team Glassman.</p>
+<div><a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo" class="btn" style="background: #00A3E0; color: #1F1650">Register Now</a></div>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; border: 6px solid #00A3E0; border-radius: 12px; overflow: hidden">
+<img src="assets/photo-boards-chara.jpg" alt="On the ice in front of the Jeffrey Glassman Injury Lawyers dasher board at TD Garden" style="width: 100%; aspect-ratio: 808 / 413; object-fit: cover; display: block">
+</div>
+<div class="home-gallery" style="flex: 1 1 100%; display: flex; gap: 16px; align-items: stretch">
+<img src="assets/photo-mascot-massage.jpg" alt="Bruins mascot with Team Glassman at the recovery station" style="flex: 0.724 1 0; min-width: 0; aspect-ratio: 1013 / 1400; width: 100%; object-fit: cover; border: 6px solid #00A3E0; border-radius: 12px; display: block">
+<img src="assets/photo-team-shirts.jpg" alt="Climbers in Team Glassman #7 shirts at TD Garden" style="flex: 0.750 1 0; min-width: 0; aspect-ratio: 1050 / 1400; width: 100%; object-fit: cover; border: 6px solid #00A3E0; border-radius: 12px; display: block">
+<img src="assets/photo-recovery-station.jpg" alt="The Jeffrey Glassman recovery station with massage chairs at the BFit Challenge" style="flex: 1.333 1 0; min-width: 0; aspect-ratio: 1400 / 1050; width: 100%; object-fit: cover; border: 6px solid #00A3E0; border-radius: 12px; display: block">
+</div>
+</div>
+</section>
+
+<!-- HOW TO -->
+<section id="details" style="background: #EEF6FB; padding: 96px 24px; color: #23201f">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<h2 class="hd" style="font-size: clamp(44px, 5vw, 64px); color: #003B5C">How to join the team</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<div style="background: #ffffff; border-top: 6px solid #00A3E0; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><p class="hd" style="font-size: 56px; color: #003B5C">01</p><p class="eb" style="color: #003B5C; font-size: 13px">Register on RunSignup</p><p style="margin: 0; font-size: 15px; line-height: 1.55">Sign up for the BFit Challenge ($25 registration) and join Team Glassman in the 11:30 AM division.</p></div>
+<div style="background: #ffffff; border-top: 6px solid #00A3E0; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><p class="hd" style="font-size: 56px; color: #003B5C">02</p><p class="eb" style="color: #003B5C; font-size: 13px">Join the team &amp; fundraise</p><p style="margin: 0; font-size: 15px; line-height: 1.55">Raise $777 for The 100 Club to unlock the team perks.</p></div>
+<div style="background: #ffffff; border-top: 6px solid #00A3E0; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><p class="hd" style="font-size: 56px; color: #003B5C">03</p><p class="eb" style="color: #003B5C; font-size: 13px">Climb, then celebrate</p><p style="margin: 0; font-size: 15px; line-height: 1.55">Take the stairs at TD Garden on January 31, then join the team at Banners for the after party.</p></div>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section style="background: #ffffff; padding: 96px 24px; color: #23201f">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p class="eb" style="color: #003B5C">Last year at TD Garden</p>
+<h2 class="hd" style="font-size: clamp(40px, 5vw, 60px); color: #003B5C">Team Glassman at the 2025 Challenge</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<figure style="margin: 0; flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><img src="assets/photo-homebase.jpg" alt="The Jeffrey Glassman Injury Lawyers tent on the TD Garden floor" style="width: 100%; aspect-ratio: 775 / 368; object-fit: cover; border-radius: 8px; display: block"><figcaption style="font-size: 13px"><b style="color: #003B5C">Home base.</b> The Jeffrey Glassman Injury Lawyers tent, massage and recovery station on the Garden floor.</figcaption></figure>
+<figure style="margin: 0; flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px"><img src="assets/photo-swag.jpg" alt="Team Glassman poker chips and swag" style="width: 100%; aspect-ratio: 382 / 368; height: auto; object-fit: cover; border-radius: 8px; display: block"><figcaption style="font-size: 13px"><b style="color: #003B5C">Team swag.</b> Poker chips, ChapStick and more.</figcaption></figure>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="assets/photo-warmups.jpg" alt="First responders warming up on the Team Glassman mats" style="width: 100%; aspect-ratio: 1188 / 429; object-fit: cover; border-radius: 8px; display: block"><figcaption style="font-size: 13px"><b style="color: #003B5C">Warm-ups on the Team Glassman mats.</b> First responders and Team Glassman getting ready to climb.</figcaption></figure>
+</div>
+</section>
+
+<!-- AFTER PARTY -->
+<section id="after-party" style="background: #00A3E0; padding: 72px 24px; color: #1F1650">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p class="eb">Post-climb</p>
+<h2 class="hd" style="font-size: clamp(40px, 5vw, 60px)">The Team Glassman after party at Banners</h2>
+<p style="margin: 0; font-size: 16px">Every Team Glassman climber gets in, with two drink tickets and appetizers on us. Bring your koozie.</p>
+</div>
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo" class="btn" style="background: #1F1650; color: #ffffff">Register Now</a>
+</div>
+</section>
+
+<!-- GOOD TO KNOW -->
+<section style="background: #EEF6FB; padding: 96px 24px; color: #23201f">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<h2 class="hd" style="font-size: clamp(40px, 5vw, 56px); color: #003B5C">Good to know</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<div style="background: #ffffff; border-top: 6px solid #00A3E0; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<p class="eb" style="color: #003B5C">Division start times</p>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #E4EAEF"><span>Firefighter / EMS</span><b style="white-space: nowrap">10:00 AM</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 10px 12px; background: #003B5C; color: #ffffff; border-radius: 6px"><span>Law Enforcement / Military · <b>Team Glassman</b></span><b style="white-space: nowrap">11:30 AM</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 8px 0"><span>Community / Friends / Family</span><b style="white-space: nowrap">Either</b></div>
+</div>
+<div style="background: #ffffff; border-top: 6px solid #00A3E0; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<p class="eb" style="color: #003B5C">Who can climb</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Open to every fitness level, ages 18 and older. Walk, run or climb at your own pace. Civilians climbing with Team Glassman start with us at 11:30 AM.</p>
+</div>
+<div style="background: #ffffff; border-top: 6px solid #00A3E0; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<p class="eb" style="color: #003B5C">Fees &amp; fundraising</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">$25 registration plus a $300 minimum raised per climber, or the equivalent team total. Approved sponsor-provided bibs may waive these requirements.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DONATE CTA -->
+<section style="background: #1F1650; padding: 72px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 class="hd" style="font-size: clamp(40px, 5vw, 56px)">Can’t climb? Back the team.</h2>
+<p style="margin: 0; font-size: 16px">Donate to Team Glassman and your gift goes straight to The 100 Club of Massachusetts.</p>
+</div>
+<a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/FundraiserDonation/zYg64hXMc8UX2bLo" class="btn" style="background: #00A3E0; color: #1F1650">Donate Now</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #003B5C; padding: 40px 24px; border-top: 1px solid rgba(255,255,255,0.12)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<img src="assets/logo-glassman.png" alt="Jeffrey Glassman Injury Lawyers" style="height: 80px; width: auto; display: block">
+<div style="text-align: right; display: flex; flex-direction: column; gap: 6px">
+<p class="eb" style="font-size: 12px">Proud team sponsor · 2027 BFit Challenge</p>
+<p style="margin: 0; font-size: 12px; color: rgba(255,255,255,0.8)">Organized by the Boston Bruins Foundation · Registration via RunSignup · #StandUpForFirstResponders</p>
+</div>
+</div>
+</footer>
+</div>
+
+
+<div class="modal" id="reg" role="dialog" aria-modal="true" aria-labelledby="regT" onclick="if(event.target===this)closeM('reg')">
+<div class="panel">
+<button class="x" aria-label="Close" onclick="closeM('reg')">×</button>
+<p class="eb" style="color:#003B5C;font-size:11px">Join Team Glassman · Jan 31, 2027</p>
+<h2 id="regT" class="hd" style="font-size:38px;color:#003B5C;margin:10px 0 20px">Pick your tier</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<label class="opt"><input type="radio" name="tier" value="The Opening Face-Off" checked> <span><b>The Opening Face-Off</b><br><span class="note">Raise $300</span></span></label>
+<label class="opt"><input type="radio" name="tier" value="The Power Play"> <span><b>The Power Play</b><br><span class="note">Raise $500</span></span></label>
+<label class="opt"><input type="radio" name="tier" value="Team Glassman &amp; Zdeno Chara"> <span><b>Team Glassman &amp; Zdeno Chara</b><br><span class="note">Raise $777</span></span></label>
+</div>
+<p class="note" style="margin:18px 0">$25 registration on RunSignup. Choose the 11:30 AM Law Enforcement / Military division and join Team Glassman.</p>
+<a href="#" id="regGo" class="btn" style="width:100%;background:#00A3E0;color:#1F1650" onclick="go(event,'reg')">Continue to RunSignup</a>
+<p id="regMsg" class="note" style="margin-top:12px;display:none"></p>
+</div></div>
+<div class="modal" id="don" role="dialog" aria-modal="true" aria-labelledby="donT" onclick="if(event.target===this)closeM('don')">
+<div class="panel" style="border-top-color:#F2B33D">
+<button class="x" aria-label="Close" onclick="closeM('don')">×</button>
+<p class="eb" style="color:#003B5C;font-size:11px">Benefits The 100 Club of Massachusetts</p>
+<h2 id="donT" class="hd" style="font-size:38px;color:#003B5C;margin:10px 0 20px">Back the team</h2>
+<div class="amts">
+<button class="amt" onclick="pick(this)">$25</button><button class="amt on" onclick="pick(this)">$50</button><button class="amt" onclick="pick(this)">$100</button><button class="amt" onclick="pick(this)">$250</button>
+</div>
+<label style="display:block;margin:16px 0 6px;font-size:14px;font-weight:700" for="custom">Or enter an amount</label>
+<input id="custom" type="number" min="1" placeholder="$" oninput="document.querySelectorAll('.amt').forEach(b=>b.classList.remove('on'))" style="width:100%;min-height:46px;border:2px solid #E4EAEF;border-radius:8px;padding:0 12px;font-size:16px;font-family:inherit">
+<a href="#" class="btn" style="width:100%;margin-top:20px;background:#F2B33D;color:#1F1650" onclick="go(event,'don')">Donate on RunSignup</a>
+<p id="donMsg" class="note" style="margin-top:12px;display:none"></p>
+</div></div>
+
+
+<script>
+// TODO: paste the real RunSignup links here
+const REGISTER_URL = "https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo";
+const DONATE_URL = "https://runsignup.com/Race/92160/FundraiserDonation/zYg64hXMc8UX2bLo";
+function toggleMenu(b){const n=document.getElementById('nav');const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('nav').classList.remove('open')}));
+function openReg(e){e.preventDefault();const t=e.currentTarget.dataset.tier;if(t)document.querySelectorAll('input[name=tier]').forEach(r=>r.checked=r.value===t);document.getElementById('regMsg').style.display='none';document.getElementById('reg').classList.add('open')}
+function openDonate(e){e.preventDefault();document.getElementById('donMsg').style.display='none';document.getElementById('don').classList.add('open')}
+function closeM(id){document.getElementById(id).classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM('reg');closeM('don')}});
+function pick(b){document.querySelectorAll('.amt').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('custom').value=''}
+function go(e,which){const url=which==='reg'?REGISTER_URL:DONATE_URL;if(url){return}e.preventDefault();const m=document.getElementById(which+'Msg');
+ if(which==='reg'){const t=document.querySelector('input[name=tier]:checked').value;m.textContent='Preview: this would open RunSignup to register for '+t+'. Add the real link to go live.'}
+ else{const c=document.getElementById('custom').value;const a=c?('$'+c):(document.querySelector('.amt.on')||{}).textContent||'your gift';m.textContent='Preview: this would open RunSignup to donate '+a+'. Add the real link to go live.'}
+ m.style.display='block'}
+
+// Wire Register Now buttons that point at #tiers in the nav/CTA to scroll (default)
+// Active nav link
+const links=[...document.querySelectorAll('.navlink')];
+const secs=links.map(l=>document.querySelector(l.getAttribute('href')));
+addEventListener('scroll',()=>{let i=-1;secs.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<200)i=k});links.forEach((l,k)=>l.classList.toggle('active',k===i))},{passive:true});
+</script>
+</body>
+</html>
