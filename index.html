@@ -19,6 +19,11 @@ a{color:inherit}a:hover{opacity:.9}
 .perks b{color:#003B5C;font-weight:700}
 .perks.wide{display:block;columns:2 340px;column-gap:40px}
 .perks.wide li{break-inside:avoid;margin-bottom:12px}
+.perk-cols{display:flex;flex-wrap:wrap;column-gap:56px}
+.perk-cols > .perks{flex:1 1 340px;gap:0}
+.zcard .perks.gold-col li.gold{flex:1;display:flex;align-items:center;font-size:24px;line-height:1.25;padding:14px 18px 14px 46px}
+.zcard .perks.gold-col li.gold::before{top:50%;left:18px;transform:translateY(-50%);width:15px;height:16px}
+@media (max-width:600px){.zcard .perks.gold-col li.gold{font-size:20px}}
 .perks li.gold{background:#111111;border-radius:6px;padding:9px 12px 9px 34px}
 .perks li.gold b{color:#FFB81C}
 .perks li.gold::before{left:12px;top:14px;background:#FFB81C}
@@ -137,7 +142,7 @@ article:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; max-width: 760px">
 <div style="display: flex; align-items: center; gap: 14px"><span style="width: 40px; height: 3px; background: #00A3E0"></span><p class="eb">Team Glassman registration</p></div>
 <h2 class="hd" style="font-size: clamp(44px, 6vw, 72px)">Join Team Glassman and Zdeno Chara!</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6">Raise $777 when you register and the gear and experiences below are yours, including time with Zdeno Chara.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">Register and raise $777 to participate and support first responders alongside Honorary Team Captain Zdeno Chara, and unlock all the gear and experiences below.</p>
 </div>
 <img src="assets/photo-ice.jpg" alt="On the ice at TD Garden" style="flex: 1 1 260px; max-width: 340px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; border-radius: 10px; border: 6px solid #00A3E0; display: block">
 </div>
@@ -154,20 +159,20 @@ article:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 <div style="background: #E8F4FB; border-radius: 8px; padding: 14px"><p class="eb" style="font-size: 10px; color: #003B5C">Fundraising commitment</p><p class="hd" style="font-size: 30px; margin-top: 6px; color: #23201f">$777</p></div>
 </div>
 <p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 900; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; color: #003B5C">Package includes all of the following:</p>
-<ul class="perks wide">
+<div class="perk-cols">
+<ul class="perks">
 <li>Team Glassman B-Fit shirt</li>
-<li>B-Fit drawstring bag filled with goodies</li>
+<li>B-Fit drawstring bag filled with goodies including premium tumbler &amp; Team winter beanie</li>
 <li>VIP priority massage</li>
-<li>B-Fit koozie (for the after party!)</li>
-<li>Your name + funds raised on the Team Glassman page</li>
 <li>1 pass to the Team Glassman after party at Banners, with 2 drink tickets &amp; apps</li>
-<li>Premium tumbler, Team winter beanie &amp; Team Glassman cowbell</li>
+<li>Your name + funds raised on the Team Glassman page</li>
+</ul>
+<ul class="perks gold-col">
 <li class="gold"><b>Meet &amp; greet with team captain, Zdeno Chara</b></li>
-<li class="gold"><b>Photo with Zdeno Chara</b></li>
-<li class="gold"><b>Personalized autograph from Zdeno Chara</b></li>
-<li class="gold"><b>VIP meet &amp; greet with Todd Angilly</b></li>
+<li class="gold"><b>Meet &amp; greet with Todd Angilly</b></li>
 <li class="gold"><b>Private skate on the ice at TD Garden. Date to be determined.</b></li>
 </ul>
+</div>
 <a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/Donate/zYg64hXMc8UX2bLo" data-t="Team Glassman &amp; Zdeno Chara" class="btn tier-btn" style="margin-top: auto; background: #00A3E0; color: #1F1650">Register Now</a>
 </div>
 </article>
@@ -243,8 +248,6 @@ article:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 <tr><th scope="row" style="text-align: left; font-weight: 500">After party at Banners: 1 pass, 2 drink tickets &amp; apps</th><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
 <tr><th scope="row" style="text-align: left; font-weight: 500">Premium tumbler, Team winter beanie &amp; Team Glassman cowbell</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
 <tr><th scope="row" style="text-align: left; font-weight: 500">Meet &amp; greet with team captain, Zdeno Chara</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
-<tr><th scope="row" style="text-align: left; font-weight: 500">Photo with Zdeno Chara</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
-<tr><th scope="row" style="text-align: left; font-weight: 500">Personalized autograph from Zdeno Chara</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
 <tr><th scope="row" style="text-align: left; font-weight: 500">Private skate on the ice at TD Garden (date TBD)</th><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #767676">—</td><td style="text-align: center; color: #003B5C; font-weight: 700">✓</td></tr>
 </tbody>
 </table>
