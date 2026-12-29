@@ -81,6 +81,13 @@ article:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .zcard .btn{min-height:72px;font-size:24px;font-weight:900;letter-spacing:.12em}
 @media (max-width:600px){.zcard > div:first-child,.zcard > div:nth-child(2){padding:24px !important}.zcard .perks{font-size:16px}.zcard > div:nth-child(2) > p{font-size:21px !important}.zcard > div:nth-child(2) > div:first-child .hd{font-size:34px !important}}
 @media (max-width:700px){.home-gallery{flex-direction:column}.home-gallery img{flex:none !important}}
+.cd{max-width:600px}
+.cd[hidden]{display:none}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.cd-grid > div{background:#1F1650;border-top:4px solid #00A3E0;border-radius:8px;padding:16px 4px 14px;text-align:center}
+.cd-grid .hd{font-size:clamp(34px,5vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.cd-grid .eb{font-size:11px;margin-top:8px;color:#D6DCF5}
+@media (max-width:600px){.cd-grid{gap:8px}.cd-grid .eb{font-size:9px;letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bar{transition:none !important}.btn,article{transition:none}}
 </style>
 </head>
@@ -114,6 +121,16 @@ article:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 <div style="display: flex; align-items: center; gap: 14px"><span style="width: 40px; height: 3px; background: #00A3E0"></span><p class="eb" style="font-size: 13px">11th Annual BFit Challenge · TD Garden</p></div>
 <h1 class="hd" style="font-size: clamp(56px, 8vw, 104px)">Climb with<br><span style="color: #00A3E0">Team Glassman<br>&amp; Zdeno Chara</span></h1>
 <p style="margin: 0; max-width: 600px; font-size: 19px; line-height: 1.6">On Sunday, January 31, 2027, Jeffrey Glassman Injury Lawyers and honorary team captain, Zdeno Chara, will be taking the stairs at TD Garden to raise funds for <b>The 100 Club of Massachusetts</b>. Walk, run or climb — every step supports the families of the first responders who protect our communities.</p>
+<!-- COUNTDOWN: counts to the 9:30 AM EST start on Jan 31, 2027, then hides after the event ends -->
+<div id="countdown" class="cd" role="timer" aria-labelledby="cdT" hidden>
+<p id="cdT" class="eb" style="font-size: 13px">Countdown to game day</p>
+<div class="cd-grid">
+<div><p class="hd" data-cd="d">0</p><p class="eb">Days</p></div>
+<div><p class="hd" data-cd="h">00</p><p class="eb">Hours</p></div>
+<div><p class="hd" data-cd="m">00</p><p class="eb">Minutes</p></div>
+<div><p class="hd" data-cd="s">00</p><p class="eb">Seconds</p></div>
+</div>
+</div>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <a target="_blank" rel="noopener" href="https://runsignup.com/jgil777" class="btn" style="background: #00A3E0; color: #1F1650; min-height: 52px">Register Now</a>
 <a target="_blank" rel="noopener" href="https://runsignup.com/Race/92160/FundraiserDonation/zYg64hXMc8UX2bLo" class="btn" style="border: 2px solid #ffffff; color: #ffffff; min-height: 52px">Donate Now</a>
@@ -439,6 +456,22 @@ function go(e,which){const url=which==='reg'?REGISTER_URL:DONATE_URL;if(url){ret
 const links=[...document.querySelectorAll('.navlink')];
 const secs=links.map(l=>document.querySelector(l.getAttribute('href')));
 addEventListener('scroll',()=>{let i=-1;secs.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<200)i=k});links.forEach((l,k)=>l.classList.toggle('active',k===i))},{passive:true});
+
+// Countdown to game day (times are Boston time, EST)
+(function(){
+ const start=Date.parse('2027-01-31T09:30:00-05:00'),end=Date.parse('2027-01-31T13:00:00-05:00');
+ const box=document.getElementById('countdown'),grid=box.querySelector('.cd-grid'),title=document.getElementById('cdT');
+ const set=(k,v)=>{box.querySelector('[data-cd="'+k+'"]').textContent=v},two=n=>String(n).padStart(2,'0');
+ function tick(){
+  const now=Date.now();
+  if(now>=end){box.hidden=true;return}
+  box.hidden=false;
+  if(now>=start){title.textContent='Game day is here!';grid.style.display='none'}
+  else{const t=Math.floor((start-now)/1000);set('d',Math.floor(t/86400));set('h',two(Math.floor(t/3600)%24));set('m',two(Math.floor(t/60)%60));set('s',two(t%60))}
+  setTimeout(tick,1000-now%1000);
+ }
+ tick();
+})();
 </script>
 </body>
 </html>
